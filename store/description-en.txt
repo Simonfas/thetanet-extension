@@ -1,0 +1,14 @@
+ThetaNet Chrome Extension shows a theme on app.theta.dk.
+
+Make your own theme on ThetaNet (thetanet.dk/tema) with six colours for light and dark mode. ThetaTema checks readability and shows a preview. Send the theme to the extension with one click, or download the theme file and open it in the extension.
+
+How to use it:
+1. Make or choose a theme on thetanet.dk/tema.
+2. Click "Send to the extension", or download the theme file and choose it in the extension's popup.
+3. Open app.theta.dk. The theme appears, and you can turn it on or off or remove it in the popup.
+
+Privacy: The extension only requests the "storage" permission. The theme is kept locally in your browser, and the extension sends no data to any server. See the privacy policy at thetanet.dk/privatliv.
+
+Unofficial: ThetaNet Chrome Extension is an unofficial community project. It is not affiliated with or endorsed by Os & Data FMBA, which owns Theta. Theta and its trademarks belong to their respective owners.
+
+Source code: MIT-licensed, published together with ThetaNet.

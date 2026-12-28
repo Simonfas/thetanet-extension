@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="popupTitle"></title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <h1 data-i18n="popupTitle"></h1>
+      <section id="current" hidden>
+        <h2 data-i18n="currentTheme"></h2>
+        <p id="themeName"></p>
+        <label class="row">
+          <input type="checkbox" id="enabled" />
+          <span data-i18n="enabledLabel"></span>
+        </label>
+        <button type="button" id="remove" class="danger" data-i18n="removeTheme"></button>
+      </section>
+      <section>
+        <h2 data-i18n="uploadHeading"></h2>
+        <p data-i18n="uploadText"></p>
+        <label class="file">
+          <span data-i18n="chooseFile"></span>
+          <input type="file" id="file" accept=".json,application/json" />
+        </label>
+      </section>
+      <p id="message" role="status"></p>
+      <p class="note" data-i18n="privacyNote"></p>
+    </main>
+    <script src="validate.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

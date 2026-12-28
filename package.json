@@ -1,0 +1,13 @@
+{
+  "name": "thetanet-chrome-extension",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:store": "node scripts/build.mjs --store",
+    "store:screenshots": "node scripts/store-screenshots.mjs",
+    "test": "node --test test"
+  }
+}

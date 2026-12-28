@@ -1,0 +1,16 @@
+{
+  "extName": { "message": "ThetaNet Chrome Extension" },
+  "extDescription": { "message": "Viser et ThetaTema fra ThetaNet på app.theta.dk. Uofficiel udvidelse." },
+  "actionTitle": { "message": "ThetaNet – tema til Theta" },
+  "popupTitle": { "message": "ThetaNet – tema til Theta" },
+  "currentTheme": { "message": "Aktivt tema" },
+  "enabledLabel": { "message": "Brug temaet på app.theta.dk" },
+  "removeTheme": { "message": "Fjern tema" },
+  "uploadHeading": { "message": "Upload tema" },
+  "uploadText": { "message": "Vælg en .thetatema.json-fil, som du har hentet fra ThetaTema på ThetaNet." },
+  "chooseFile": { "message": "Vælg tema-fil" },
+  "privacyNote": { "message": "Temaet gemmes kun i din browser. Udvidelsen sender ingen data til nogen server." },
+  "saved": { "message": "Temaet er gemt. Åbn app.theta.dk for at se det." },
+  "removed": { "message": "Temaet er fjernet." },
+  "invalidFile": { "message": "Filen er ikke et gyldigt ThetaTema." }
+}

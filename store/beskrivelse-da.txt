@@ -1,0 +1,14 @@
+ThetaNet Chrome Extension viser et tema på app.theta.dk.
+
+Lav dit eget tema på ThetaNet (thetanet.dk/tema) med seks farver for lys og mørk tilstand. ThetaTema kontrollerer læsbarheden og viser en forhåndsvisning. Send temaet til udvidelsen med ét klik, eller hent tema-filen og åbn den i udvidelsen.
+
+Sådan gør du:
+1. Lav eller vælg et tema på thetanet.dk/tema.
+2. Tryk på "Send til udvidelsen", eller hent tema-filen og vælg den i udvidelsens popup.
+3. Åbn app.theta.dk. Temaet vises, og du kan slå det til og fra eller fjerne det i popuppen.
+
+Privatliv: Udvidelsen har kun tilladelsen "storage". Temaet gemmes lokalt i din browser, og udvidelsen sender ingen data til nogen server. Se privatlivspolitikken på thetanet.dk/privatliv.
+
+Uofficiel: ThetaNet Chrome Extension er et uofficielt fællesskabsprojekt. Den er ikke tilknyttet Os & Data FMBA, som ejer Theta, og den er ikke godkendt af dem. Theta og dets varemærker tilhører deres rettighedshavere.
+
+Kildekode: MIT-licenseret, udgivet sammen med ThetaNet.
