@@ -1,6 +1,6 @@
 :root {
   font: 14px system-ui, sans-serif;
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #ffffff;
   --fg: #19172e;
   --muted: #595c71;
@@ -10,8 +10,8 @@
   --danger: #bb224a;
   --soft: #f1edff;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-mode="dark"] {
+    color-scheme: dark;
     --bg: #1c1d2c;
     --fg: #f1f0f8;
     --muted: #bfbfd4;
@@ -20,8 +20,8 @@
     --accent-text: #1c1d2c;
     --danger: #ff92aa;
     --soft: #2b2650;
-  }
 }
+.preferences { display: flex; gap: 8px; margin-bottom: 12px; }
 body {
   margin: 0;
   width: 320px;
@@ -54,10 +54,13 @@ section {
   margin: 8px 0;
 }
 .row input {
+  flex: none;
   width: 16px;
   height: 16px;
   accent-color: var(--accent);
 }
+#themeName { overflow-wrap: anywhere; }
+.row { line-height: 1.4; cursor: pointer; margin-block: 12px; }
 button,
 .file {
   display: inline-flex;

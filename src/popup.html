@@ -6,9 +6,19 @@
     <title data-i18n="popupTitle"></title>
     <link rel="stylesheet" href="popup.css" />
   </head>
-  <body>
+  <body hidden>
     <main>
       <h1 data-i18n="popupTitle"></h1>
+      <div class="preferences">
+        <button id="language" type="button"></button>
+        <button id="appearance" type="button" data-i18n="appearance"></button>
+      </div>
+      <section>
+        <h2 data-i18n="settings"></h2>
+        <label class="row"><input type="checkbox" id="keepDark"><span data-i18n="keepDarkLabel"></span></label>
+        <label class="row"><input type="checkbox" id="fold"><span data-i18n="foldLabel"></span></label>
+        <label class="row"><input type="checkbox" id="warn"><span data-i18n="warnLabel"></span></label>
+      </section>
       <section id="current" hidden>
         <h2 data-i18n="currentTheme"></h2>
         <p id="themeName"></p>
@@ -29,6 +39,7 @@
       <p id="message" role="status"></p>
       <p class="note" data-i18n="privacyNote"></p>
     </main>
+    <script src="languages.js"></script>
     <script src="validate.js"></script>
     <script src="popup.js"></script>
   </body>

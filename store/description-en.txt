@@ -1,4 +1,6 @@
-ThetaNet Chrome Extension shows a theme on app.theta.dk.
+ThetaNet Extension customises your view of app.theta.dk. Choose to collapse comments by default. Press Comments (count) to open or close them. You can still load more comments.
+
+You can also preview the domain before following an external link from a post or profile. The extension does not evaluate site safety or store links. Settings are local and work without a theme.
 
 Make your own theme on ThetaNet (thetanet.dk/tema) with six colours for light and dark mode. ThetaTema checks readability and shows a preview. Send the theme to the extension with one click, or download the theme file and open it in the extension.
 
@@ -9,6 +11,6 @@ How to use it:
 
 Privacy: The extension only requests the "storage" permission. The theme is kept locally in your browser, and the extension sends no data to any server. See the privacy policy at thetanet.dk/privatliv.
 
-Unofficial: ThetaNet Chrome Extension is an unofficial community project. It is not affiliated with or endorsed by Os & Data FMBA, which owns Theta. Theta and its trademarks belong to their respective owners.
+Unofficial: ThetaNet Extension is an unofficial community project. It is not affiliated with or endorsed by Os & Data FMBA, which owns Theta. Theta and its trademarks belong to their respective owners.
 
 Source code: MIT-licensed, published together with ThetaNet.

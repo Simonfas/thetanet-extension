@@ -1,21 +1,43 @@
-const text = (key) => chrome.i18n.getMessage(key);
+const root = document.documentElement;
+const text = key => tnLanguages[root.lang][key];
 const message = document.getElementById("message");
 const current = document.getElementById("current");
 const themeName = document.getElementById("themeName");
 const enabled = document.getElementById("enabled");
 
-document.documentElement.lang = chrome.i18n.getUILanguage().startsWith("en") ? "en" : "da";
-for (const element of document.querySelectorAll("[data-i18n]")) {
-  element.textContent = text(element.dataset.i18n);
+const language = document.getElementById("language");
+function translate(lang) {
+  root.lang = lang;
+  language.textContent = lang === "en" ? "Dansk" : "English";
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    element.textContent = text(element.dataset.i18n);
+  }
 }
+language.onclick = () => {
+  translate(root.lang === "da" ? "en" : "da");
+  chrome.storage.local.set({ lang: root.lang });
+};
+document.getElementById("appearance").onclick = () => {
+  root.dataset.mode = root.dataset.mode === "dark" ? "light" : "dark";
+  chrome.storage.local.set({ mode: root.dataset.mode });
+};
 
 async function render() {
-  const { theme, enabled: on } = await chrome.storage.local.get(["theme", "enabled"]);
+  const { theme, enabled: on, fold, warn, keepDark } = await chrome.storage.local.get(["theme", "enabled", "fold", "warn", "keepDark"]);
+  document.getElementById("keepDark").checked = !!keepDark;
+  document.getElementById("fold").checked = !!fold;
+  document.getElementById("warn").checked = !!warn;
   current.hidden = !theme;
   if (theme) {
     themeName.textContent = theme.name;
     enabled.checked = on !== false;
   }
+}
+
+for (const key of ["fold", "warn", "keepDark"]) {
+  document.getElementById(key).addEventListener("change", event => {
+    chrome.storage.local.set({ [key]: event.target.checked });
+  });
 }
 
 enabled.addEventListener("change", () => {
@@ -44,4 +66,9 @@ document.getElementById("file").addEventListener("change", async (event) => {
   }
 });
 
-render();
+chrome.storage.local.get(["lang", "mode"]).then(async ({ lang, mode }) => {
+  translate(lang || (chrome.i18n.getUILanguage().startsWith("en") ? "en" : "da"));
+  root.dataset.mode = mode || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  await render();
+  document.body.hidden = false;
+});

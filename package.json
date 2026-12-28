@@ -1,6 +1,6 @@
 {
-  "name": "thetanet-chrome-extension",
-  "version": "1.0.0",
+  "name": "thetanet-extension",
+  "version": "1.2.7",
   "private": true,
   "license": "MIT",
   "type": "module",

@@ -1,4 +1,10 @@
-# ThetaNet Chrome Extension – kildekode
+# ThetaNet Extension – kildekode
+
+Version 1.1.0: To valg i popuppen kan bruges uafhængigt af farvetemaer. Fold kommentarer og skrivefelter sammen med Kommentarer (antal), eller vis domænet ved klik på eksterne HTTP(S)-links i opslag og profiler. Indstillinger gemmes lokalt. Links gemmes ikke. Advarslen kontrollerer ikke omdirigeringer eller links åbnet via browserens kontekstmenu. Mappenavnet er bevaret for eksisterende installationer.
+
+Version 1.1.0 adds two independent options: collapse comments and composers, and confirm external HTTP(S) links in posts and profiles. Settings stay local. Links are never stored. Redirects and context menu navigation are outside the prompt's scope.
+
+`node scripts/check-ui.cjs` efter build tester med syntetiske opslag, simuleret browserlager og Chromium (kræver playwright-core og Chromium).
 
 Udvidelsen viser et ThetaTema fra ThetaNet på app.theta.dk. Den er uofficiel og ikke tilknyttet Os & Data FMBA. Kildekoden er MIT-licenseret, ligesom ThetaNet.
 
@@ -43,6 +49,6 @@ Udvidelsen er ikke i Chrome Web Store.
 
 ---
 
-# ThetaNet Chrome Extension – source code (English summary)
+# ThetaNet Extension – source code (English summary)
 
 An unofficial Chrome extension that shows a ThetaTema from ThetaNet on app.theta.dk. Build with `npm run build` into `../ThetaNet-Chrome-Extension/`, then load that folder via `chrome://extensions` in developer mode. It requests only the `storage` permission and makes no network requests.

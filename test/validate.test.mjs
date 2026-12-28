@@ -71,3 +71,19 @@ test("The stylesheet keeps Theta's high-contrast mode and only sets validated co
   assert.match(css, /--primary: #5fe3d6;/);
   assert.doesNotMatch(css, /high-contrast\s*\{/);
 });
+test("Logo inherits text colour in older themes and accepts only hex overrides", () => {
+  const data = sample();
+  assert.match(ThetaTemaValidate.css(ThetaTemaValidate.check(data)), /--logo: var\(--foreground\)/);
+  data.tokens.dark.logo = "#facade";
+  assert.match(ThetaTemaValidate.css(ThetaTemaValidate.check(data)), /--logo: #facade/);
+  data.tokens.dark.logo = "url(x)";
+  assert.throws(() => ThetaTemaValidate.check(data));
+});
+test("Legacy Retro badges adopt primary while custom badges keep their own colour", () => {
+  const data = sample();
+  Object.assign(data.tokens.dark,{surface:"#3a2517",primary:"#ffb36b",verified:"#9fe0b8",accent:"#9fe0b8"});
+  const css = () => ThetaTemaValidate.css(ThetaTemaValidate.check(data));
+  assert.match(css(),/--tn-verified: #ffb36b/);
+  data.tokens.dark.verified = "#ffcc88";
+  assert.match(css(),/--tn-verified: #ffcc88/);
+});

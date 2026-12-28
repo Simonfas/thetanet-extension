@@ -13,6 +13,12 @@ await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await cp(join(source, "src"), output, { recursive: true });
 await cp(join(source, "icons"), join(output, "icons"), { recursive: true });
+const locales = {};
+for (const lang of ["da", "en"]) {
+  const data = JSON.parse(await readFile(join(output, "_locales", lang, "messages.json"), "utf8"));
+  locales[lang] = Object.fromEntries(Object.entries(data).map(([key, item]) => [key, item.message]));
+}
+await writeFile(join(output, "languages.js"), `const tnLanguages = ${JSON.stringify(locales)};\n`);
 
 if (store) {
   const manifestPath = join(output, "manifest.json");

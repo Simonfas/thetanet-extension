@@ -1,0 +1,31 @@
+/* Keep Theta's post activity available to screen readers beside the time. */
+span.text-xs.text-subtle-foreground > span:has(> span[aria-hidden="true"] + span.whitespace-nowrap):has(+ span.sr-only) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Keep Theta's own text nodes intact while React hydrates the feed. */
+button[data-tn-comments] { font-size: 0 !important; }
+button[data-tn-comments] > span { display: none !important; }
+button[data-tn-comments]::after {
+  content: attr(data-tn-comments);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+@media (max-width: 640px) {
+  button[data-tn-comments]::after { font-size: .75rem; }
+}
+
+[data-tn-closed] > .mx-gutter.border-t.space-y-3,
+[data-tn-closed] > .mx-gutter.border-t.flex.items-start:has(form, .placeholder-edge),
+[data-tn-closed] > :is(div,section):has(> form .theta-rich-text-input),
+[data-tn-closed] > :is(div,section):has([data-bubble-of]) > :not(button):has([data-bubble-of]) {
+  display: none !important;
+}
+body, .prose, [data-cooked], [data-bubble-of], [contenteditable="true"], input, textarea, button, .text-content {
+  font-family: ThetaNetEmoji, var(--font-inter, system-ui), system-ui, sans-serif;
+}

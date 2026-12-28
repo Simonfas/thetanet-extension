@@ -1,4 +1,6 @@
-ThetaNet Chrome Extension viser et tema på app.theta.dk.
+ThetaNet Extension tilpasser din visning af app.theta.dk. Vælg selv, om kommentarer skal være foldet sammen fra start. Tryk på Kommentarer (antal) for at åbne eller lukke dem. Du kan stadig indlæse flere kommentarer.
+
+Du kan også få vist domænet, før du følger et eksternt link fra et opslag eller en profil. Udvidelsen vurderer ikke, om siden er sikker. Links gemmes ikke. Indstillingerne gemmes lokalt og virker uden tema.
 
 Lav dit eget tema på ThetaNet (thetanet.dk/tema) med seks farver for lys og mørk tilstand. ThetaTema kontrollerer læsbarheden og viser en forhåndsvisning. Send temaet til udvidelsen med ét klik, eller hent tema-filen og åbn den i udvidelsen.
 
@@ -9,6 +11,6 @@ Sådan gør du:
 
 Privatliv: Udvidelsen har kun tilladelsen "storage". Temaet gemmes lokalt i din browser, og udvidelsen sender ingen data til nogen server. Se privatlivspolitikken på thetanet.dk/privatliv.
 
-Uofficiel: ThetaNet Chrome Extension er et uofficielt fællesskabsprojekt. Den er ikke tilknyttet Os & Data FMBA, som ejer Theta, og den er ikke godkendt af dem. Theta og dets varemærker tilhører deres rettighedshavere.
+Uofficiel: ThetaNet Extension er et uofficielt fællesskabsprojekt. Den er ikke tilknyttet Os & Data FMBA, som ejer Theta, og den er ikke godkendt af dem. Theta og dets varemærker tilhører deres rettighedshavere.
 
 Kildekode: MIT-licenseret, udgivet sammen med ThetaNet.
