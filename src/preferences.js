@@ -221,9 +221,10 @@
     revealComment();
     options.warn = !!values.warn;
   }
-  const read = () => chrome.storage.local.get(["fold", "warn", "lang"]).then(update);
+  const keys = ["fold", "warn", "lang"];
+  const read = () => chrome.storage.local.get(keys).then(update);
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && (changes.fold || changes.warn || changes.lang)) read();
+    if (area === "local" && keys.some(key => key in changes)) read();
   });
   read();
   window.addEventListener("pageshow", () => {

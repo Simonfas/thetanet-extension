@@ -31,7 +31,7 @@ const post = `<div class="bg-surface rounded-card border">
           get: async () => ({ ...state }),
           set: async patch => {
             Object.assign(state, patch);
-            listener?.({fold:{},warn:{},keepDark:{}}, "local");
+            listener?.(Object.fromEntries(Object.entries(patch).map(([key,newValue]) => [key,{newValue}])), "local");
           }
         },
         onChanged: { addListener: fn => listener = fn }
@@ -70,6 +70,16 @@ const post = `<div class="bg-surface rounded-card border">
     await p.evaluate(html => document.body.innerHTML = html, post);
     await p.addStyleTag({path:path.join(dir,"preferences.css")});
     await p.addScriptTag({path:path.join(dir,"preferences.js")});
+    await p.evaluate(() => document.body.insertAdjacentHTML("beforeend", `<div class="sticky">
+      <section id="tips" aria-label="Tips og nye funktioner"><button aria-pressed="true">Tips</button></section>
+      <section id="feedback"><h2>Theta</h2><p>Info</p><button>Send feedback</button></section>
+      <section id="other">Other</section></div>`));
+    for (const [hideTips, hideFeedback] of [[false,false],[true,false],[false,true],[true,true],[false,false]]) {
+      await p.evaluate(v => chrome.storage.local.set(v), {hideTips, hideFeedback});
+      assert.equal(await p.isHidden("#tips"), hideTips);
+      assert.equal(await p.isHidden("#feedback"), hideFeedback);
+      assert(await p.isVisible("#other"));
+    }
     const field = p.locator("textarea").first();
     await field.waitFor({state:"hidden"});
     const comments = count => p.getByRole("button", {name:`Kommentarer (${count})`});

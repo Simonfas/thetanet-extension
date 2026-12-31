@@ -1,3 +1,9 @@
+/* Apply before the first paint, even while Chrome is reading local settings. */
+html:not([data-tn-show-tips]) .sticky > section[aria-label^="Tips" i],
+html:not([data-tn-show-feedback]) .sticky > section[aria-label^="Tips" i] + section:has(> h2 + p + button) {
+  display: none !important;
+}
+
 /* Keep Theta's post activity available to screen readers beside the time. */
 span.text-xs.text-subtle-foreground > span:has(> span[aria-hidden="true"] + span.whitespace-nowrap):has(+ span.sr-only) {
   position: absolute;
