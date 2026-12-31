@@ -65,6 +65,28 @@
   }
   const status = el('[role="status"]');
   let lang, labels, generation = 0;
+  let cancel, position = 0;
+  function showStatus() {
+    status.textContent = position ? labels.assistantQueue.replace("{n}",position) : labels.assistantWait;
+  }
+  function request(question) {
+    return new Promise((resolve,reject) => {
+      const port = chrome.runtime.connect({name:"theta-question"});
+      cancel = () => { port.disconnect(); reject(); };
+      port.onDisconnect.addListener(() => { void chrome.runtime.lastError; reject(); });
+      port.onMessage.addListener(item => {
+        if (item.type === "ping") return;
+        if (item.type === "queue" || item.type === "processing") {
+          position = item.position || 0;
+          showStatus();
+          return;
+        }
+        resolve(item);
+        port.disconnect();
+      });
+      port.postMessage({question,lang});
+    });
+  }
   function localize(value) {
     lang = ["da","en"].includes(value) ? value : chrome.i18n.getUILanguage().startsWith("en") ? "en" : "da";
     labels = tnLanguages[lang];
@@ -77,7 +99,7 @@
     el("#clear").textContent = labels.assistantClear;
     input.ariaLabel = input.placeholder = labels.assistantAsk;
     send.title = send.ariaLabel = labels.assistantSend;
-    if (send.disabled) status.textContent = labels.assistantWait;
+    if (send.disabled) showStatus();
   }
   localize();
   chrome.storage.local.get("lang").then(({lang}) => localize(lang));
@@ -89,6 +111,9 @@
   sync();
   function clear() {
     generation++;
+    cancel?.();
+    cancel = null;
+    position = 0;
     log.replaceChildren();
     input.value = status.textContent = "";
     status.classList.remove("waiting");
@@ -133,10 +158,10 @@
     input.value = "";
     send.disabled = true;
     status.classList.add("waiting");
-    status.textContent = labels.assistantWait;
+    status.textContent = labels.assistantConnecting;
     history.scrollTop = history.scrollHeight;
     try {
-      const result = await chrome.runtime.sendMessage({type:"theta-question",question,lang});
+      const result = await request(question);
       if (current !== generation) return;
       if (result?.error === 429) return line(labels.assistantBusy);
       if (typeof result?.answer !== "string" || !Array.isArray(result.sources)) throw Error();
@@ -152,7 +177,7 @@
     } catch {
       if (current === generation) line(labels.assistantError);
     } finally {
-      if (current === generation) { send.disabled = false; status.textContent = ""; status.classList.remove("waiting"); }
+      if (current === generation) { cancel = null; position = 0; send.disabled = false; status.textContent = ""; status.classList.remove("waiting"); }
     }
   };
   document.body.append(host);

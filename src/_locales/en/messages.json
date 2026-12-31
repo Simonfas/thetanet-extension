@@ -1,4 +1,6 @@
 {
+  "assistantQueue":{"message":"You are number {n} in the queue. Your position updates automatically."},
+  "assistantConnecting":{"message":"Sending your question…"},
   "assistantOpen":{"message":"Open ThetaAssistent"},
   "assistantSubtitle":{"message":"Unofficial AI by ThetaNet"},
   "assistantHello":{"message":"Hi! What would you like to know about Theta? I can help with groups, login and privacy."},

@@ -1,4 +1,6 @@
 {
+  "assistantQueue":{"message":"Du er nr. {n} i køen. Din plads opdateres automatisk."},
+  "assistantConnecting":{"message":"Sender dit spørgsmål…"},
   "assistantOpen":{"message":"Åbn ThetaAssistent"},
   "assistantSubtitle":{"message":"Uofficiel AI fra ThetaNet"},
   "assistantHello":{"message":"Hej! Hvad vil du gerne vide om Theta? Jeg kan fx hjælpe med grupper, login og privatliv."},
